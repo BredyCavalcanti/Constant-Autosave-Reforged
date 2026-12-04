@@ -1,0 +1,8 @@
+Manifest-Version: 1.0
+Specification-Title: Constant Autosave Reforged
+Specification-Vendor: Kaister_
+Specification-Version: 1.0.0
+Implementation-Title: Constant Autosave Reforged
+Implementation-Version: 1.0.0
+Implementation-Vendor: Kaister_
+

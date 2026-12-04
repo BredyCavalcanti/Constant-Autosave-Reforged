@@ -1,0 +1,4 @@
+{
+  "commands.constantautosavereforged.interval_set": "Constant Autosave Reforged: intervalo definido para %1$s segundo(s).",
+  "commands.constantautosavereforged.status": "Constant Autosave Reforged: salvando a cada %1$s segundo(s)."
+}
