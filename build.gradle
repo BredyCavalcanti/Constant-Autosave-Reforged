@@ -1,0 +1,48 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.42-beta'
+}
+
+version = project.mod_version
+group = project.mod_group_id
+
+base {
+    archivesName = project.mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client { client() }
+        server { server() }
+    }
+
+    mods {
+        constantautosavereforged {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+sourceSets.main.resources.srcDir('src/generated/resources')
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title': project.mod_name,
+            'Specification-Vendor': 'Kaister_',
+            'Specification-Version': project.mod_version,
+            'Implementation-Title': project.mod_name,
+            'Implementation-Version': project.mod_version,
+            'Implementation-Vendor': 'Kaister_'
+        ])
+    }
+}

@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="Kaister Mod License (KML) v1.0"
+
+[[mods]]
+modId="constantautosavereforged"
+version="${file.jarVersion}"
+displayName="Constant Autosave Reforged"
+logoFile="icon.png"
+authors="Kaister_"
+description='''Periodically saves the current Minecraft world. The interval can be changed with /autosave interval <seconds>.'''
+
+[[dependencies.constantautosavereforged]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,21.2.0)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.constantautosavereforged]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
