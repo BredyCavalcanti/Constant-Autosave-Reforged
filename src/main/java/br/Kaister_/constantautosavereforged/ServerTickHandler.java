@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 public final class ServerTickHandler {
-    private static final int DEFAULT_INTERVAL_SECONDS = 60;
+    private static final int DEFAULT_INTERVAL_SECONDS = 300;
     private static int intervalSeconds = DEFAULT_INTERVAL_SECONDS;
     private static int tickCounter = 0;
 
