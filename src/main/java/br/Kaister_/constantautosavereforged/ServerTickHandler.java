@@ -23,7 +23,11 @@ public final class ServerTickHandler {
         int intervalTicks = intervalSeconds * 20;
         if (tickCounter >= intervalTicks) {
             tickCounter = 0;
-            server.saveEverything(false, true, false);
+
+            // Do not force an immediate storage flush on every periodic autosave.
+            // Chunk data can be written by the normal asynchronous storage pipeline;
+            // shutdown/manual saves remain responsible for flushing pending writes.
+            server.saveEverything(false, false, false);
         }
     }
 
