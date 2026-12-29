@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.42-beta'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
 
 version = project.mod_version
@@ -11,28 +11,25 @@ base {
     archivesName = project.mod_id
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
-neoForge {
-    version = project.neo_version
-
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
     runs {
-        client { client() }
-        server { server() }
-    }
-
-    mods {
-        constantautosavereforged {
-            sourceSet sourceSets.main
-        }
+        client { workingDirectory project.file('run') }
+        server { workingDirectory project.file('run'); args '--nogui' }
     }
 }
 
-repositories {
-    mavenCentral()
+repositories { mavenCentral() }
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.10'
 }
 
-sourceSets.main.resources.srcDir('src/generated/resources')
+tasks.named('processResources', ProcessResources).configure {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
 
 jar {
     manifest {
@@ -45,4 +42,33 @@ jar {
             'Implementation-Vendor': 'Kaister_'
         ])
     }
+    finalizedBy 'reobfJar'
+}
+
+// One distributable JAR containing the Forge 1.20.1, Forge 1.21.1,
+// and NeoForge 1.21.1 implementations. Loader-specific entrypoints and
+// metadata stay separate; the same output must be tested on all three.
+tasks.register('universalJar', Jar) {
+    group = 'build'
+    description = 'Assembles the single distributable JAR for Forge 1.20.1, Forge 1.21.1, and NeoForge 1.21.1.'
+    dependsOn 'reobfJar', ':forge121:reobfJar', ':neoforge:jar'
+
+    archiveBaseName = project.mod_id
+    archiveVersion = project.mod_version
+    archiveClassifier = 'universal'
+
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from({ zipTree(layout.buildDirectory.file('reobfJar/output.jar').get().asFile) })
+    from({ zipTree(project(':forge121').layout.buildDirectory.file('reobfJar/output.jar').get().asFile) }) {
+        exclude 'META-INF/MANIFEST.MF'
+        exclude 'META-INF/mods.toml'
+    }
+    from({ zipTree(project(':neoforge').tasks.named('jar').get().archiveFile.get().asFile) }) {
+        exclude 'META-INF/MANIFEST.MF'
+        exclude 'META-INF/mods.toml'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
 }
