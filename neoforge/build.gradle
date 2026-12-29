@@ -18,7 +18,7 @@ dependencies {
 }
 
 neoForge {
-    version = '21.1.267'
+    version = '21.1.269'
     runs {
         client { client() }
         server { server(); programArgument '--nogui' }
