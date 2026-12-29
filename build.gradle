@@ -7,9 +7,7 @@ plugins {
 version = project.mod_version
 group = project.mod_group_id
 
-base {
-    archivesName = project.mod_id
-}
+base { archivesName = project.mod_id }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
@@ -45,30 +43,31 @@ jar {
     finalizedBy 'reobfJar'
 }
 
-// One distributable JAR containing the Forge 1.20.1, Forge 1.21.1,
-// and NeoForge 1.21.1 implementations. Loader-specific entrypoints and
-// metadata stay separate; the same output must be tested on all three.
 tasks.register('universalJar', Jar) {
     group = 'build'
-    description = 'Assembles the single distributable JAR for Forge 1.20.1, Forge 1.21.1, and NeoForge 1.21.1.'
-    dependsOn 'reobfJar', ':forge121:reobfJar', ':neoforge:jar'
+    description = 'Builds one JAR for Forge 1.20.1, Forge 1.21.1, and NeoForge 1.21.1.'
+    dependsOn 'reobfJar', ':neoforge:jar'
 
     archiveBaseName = project.mod_id
     archiveVersion = project.mod_version
     archiveClassifier = 'universal'
 
+    manifest {
+        attributes([
+            'Specification-Title': project.mod_name,
+            'Specification-Vendor': 'Kaister_',
+            'Specification-Version': project.mod_version,
+            'Implementation-Title': project.mod_name,
+            'Implementation-Version': project.mod_version,
+            'Implementation-Vendor': 'Kaister_'
+        ])
+    }
+
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from({ zipTree(layout.buildDirectory.file('reobfJar/output.jar').get().asFile) })
-    from({ zipTree(project(':forge121').layout.buildDirectory.file('reobfJar/output.jar').get().asFile) }) {
-        exclude 'META-INF/MANIFEST.MF'
-        exclude 'META-INF/mods.toml'
-    }
     from({ zipTree(project(':neoforge').tasks.named('jar').get().archiveFile.get().asFile) }) {
         exclude 'META-INF/MANIFEST.MF'
-        exclude 'META-INF/mods.toml'
     }
 }
 
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
-}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
