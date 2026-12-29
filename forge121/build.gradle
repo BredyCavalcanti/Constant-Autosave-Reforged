@@ -1,0 +1,32 @@
+plugins {
+    id 'java-library'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+group = rootProject.group
+version = rootProject.version
+
+base { archivesName = 'constantautosavereforged-forge-1.21.1-check' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+minecraft {
+    mappings channel: 'official', version: '1.21.1'
+    runs {
+        client { workingDirectory project.file('run') }
+        server { workingDirectory project.file('run'); args '--nogui' }
+    }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.21.1-52.1.22'
+}
+
+// Compile the exact Forge implementation used in the universal JAR against
+// Forge 1.21.1 as an API-compatibility check. Its output is not merged:
+// the shared Forge implementation in the root module is used at runtime.
+sourceSets.main.java.srcDirs = [rootProject.file('src/main/java')]
+sourceSets.main.resources.srcDirs = [rootProject.file('src/main/resources')]
+
+tasks.named('jar').configure { enabled = false }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
