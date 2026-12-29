@@ -8,7 +8,13 @@ set "ZIP=%BOOT_DIR%\gradle-%GRADLE_VERSION%-bin.zip"
 if not exist "%GRADLE_HOME%\bin\gradle.bat" (
   echo [Constant Autosave] Gradle %GRADLE_VERSION% not found. Downloading it once...
   if not exist "%BOOT_DIR%" mkdir "%BOOT_DIR%"
-  powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference='SilentlyContinue'; Invoke-WebRequest -UseBasicParsing 'https://services.gradle.org/distributions/gradle-%GRADLE_VERSION%-bin.zip' -OutFile '%ZIP%'; Expand-Archive -Path '%ZIP%' -DestinationPath '%BOOT_DIR%' -Force"
+  powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference='SilentlyContinue'; $ErrorActionPreference='Stop'; Invoke-WebRequest -UseBasicParsing 'https://services.gradle.org/distributions/gradle-%GRADLE_VERSION%-bin.zip' -OutFile '%ZIP%'"
+  if errorlevel 1 (
+    echo.
+    echo Failed to download Gradle. Check your internet connection and try again.
+    exit /b 1
+  )
+  tar -xf "%ZIP%" -C "%BOOT_DIR%"
   if errorlevel 1 (
     echo.
     echo Failed to download/extract Gradle. Check your internet connection and try again.
