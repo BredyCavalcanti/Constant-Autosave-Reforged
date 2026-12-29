@@ -46,7 +46,7 @@ jar {
 tasks.register('universalJar', Jar) {
     group = 'build'
     description = 'Builds one JAR for Forge 1.20.1, Forge 1.21.1, and NeoForge 1.21.1.'
-    dependsOn 'reobfJar', ':neoforge:jar'
+    dependsOn 'reobfJar', ':forge121:classes', ':neoforge:jar'
 
     archiveBaseName = project.mod_id
     archiveVersion = project.mod_version
