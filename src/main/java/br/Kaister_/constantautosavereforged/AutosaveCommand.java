@@ -3,14 +3,14 @@ package br.kaister_.constantautosavereforged;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.RegisterCommandsEvent;
 
 public final class AutosaveCommand {
     private AutosaveCommand() {}
 
     public static void register() {
-        NeoForge.EVENT_BUS.addListener(AutosaveCommand::onRegisterCommands);
+        MinecraftForge.EVENT_BUS.addListener(AutosaveCommand::onRegisterCommands);
     }
 
     private static void onRegisterCommands(RegisterCommandsEvent event) {
@@ -24,8 +24,7 @@ public final class AutosaveCommand {
                             ServerTickHandler.setIntervalSeconds(seconds);
                             context.getSource().sendSuccess(
                                 () -> Component.translatable(
-                                    "commands.constantautosavereforged.interval_set",
-                                    seconds
+                                    "commands.constantautosavereforged.interval_set", seconds
                                 ),
                                 true
                             );
@@ -38,8 +37,7 @@ public final class AutosaveCommand {
                         int seconds = ServerTickHandler.getIntervalSeconds();
                         context.getSource().sendSuccess(
                             () -> Component.translatable(
-                                "commands.constantautosavereforged.status",
-                                seconds
+                                "commands.constantautosavereforged.status", seconds
                             ),
                             false
                         );
