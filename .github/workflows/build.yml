@@ -4,12 +4,11 @@ on:
   push:
     branches:
       - main
-      - feature/multiloader-1.20.1-1.21.1
   pull_request:
   workflow_dispatch:
 
 concurrency:
-  group: universal-build-${{ github.ref }}
+  group: universal-build-${{ github.event.pull_request.head.ref || github.ref }}
   cancel-in-progress: true
 
 jobs:
