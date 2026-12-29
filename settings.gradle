@@ -6,4 +6,4 @@ pluginManagement {
     }
 }
 rootProject.name = 'ConstantAutosaveReforged'
-include 'neoforge'
+include 'forge121', 'neoforge'
